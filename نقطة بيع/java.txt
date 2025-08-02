@@ -1,0 +1,96 @@
+let inventory = [];
+let sales = [];
+let totalSales = 0;
+
+// إضافة منتج إلى المخزون
+function addProduct() {
+  const name = document.getElementById('productName').value.trim();
+  const price = parseFloat(document.getElementById('productPrice').value);
+  const qty = parseInt(document.getElementById('productQty').value);
+
+  if (!name || isNaN(price) || isNaN(qty) || price <= 0 || qty <= 0) {
+    alert("يرجى إدخال بيانات صحيحة.");
+    return;
+  }
+
+  const product = { name, price, qty };
+  inventory.push(product);
+  updateInventory();
+  updateProductOptions();
+
+  document.getElementById('productName').value = '';
+  document.getElementById('productPrice').value = '';
+  document.getElementById('productQty').value = '';
+}
+
+// عرض المنتجات في قائمة المخزون
+function updateInventory() {
+  const list = document.getElementById('inventoryList');
+  list.innerHTML = '';
+  inventory.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.textContent = `${item.name} - ${item.qty} قطعة - ${item.price} ريال`;
+    list.appendChild(li);
+  });
+}
+
+// تحديث قائمة الاختيار للمبيعات
+function updateProductOptions() {
+  const select = document.getElementById('productSelect');
+  select.innerHTML = '<option value="">اختر منتجًا</option>';
+  inventory.forEach((item, index) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = `${item.name} (${item.qty})`;
+    select.appendChild(option);
+  });
+}
+
+// بيع منتج (إضافته للفاتورة)
+function sellProduct() {
+  const productIndex = document.getElementById('productSelect').value;
+  const qtyToSell = parseInt(document.getElementById('saleQty').value);
+
+  if (productIndex === '' || isNaN(qtyToSell) || qtyToSell <= 0) {
+    alert("اختر منتجًا وادخل كمية صحيحة.");
+    return;
+  }
+
+  const product = inventory[productIndex];
+
+  if (qtyToSell > product.qty) {
+    alert("الكمية المطلوبة غير متوفرة في المخزون.");
+    return;
+  }
+
+  product.qty -= qtyToSell;
+  const saleTotal = qtyToSell * product.price;
+  sales.push({ name: product.name, qty: qtyToSell, total: saleTotal });
+
+  totalSales += saleTotal;
+
+  updateInventory();
+  updateProductOptions();
+  updateSales();
+  document.getElementById('saleQty').value = '';
+}
+
+// تحديث الفاتورة
+function updateSales() {
+  const list = document.getElementById('saleList');
+  list.innerHTML = '';
+  sales.forEach(sale => {
+    const li = document.createElement('li');
+    li.textContent = `${sale.name} × ${sale.qty} = ${sale.total} ريال`;
+    list.appendChild(li);
+  });
+
+  document.getElementById('saleTotal').textContent = totalSales;
+}
+
+// مسح الفاتورة
+function clearSales() {
+  sales = [];
+  totalSales = 0;
+  updateSales();
+}

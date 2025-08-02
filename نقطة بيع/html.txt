@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام نقاط البيع</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>💼 نظام نقاط البيع</h1>
+  </header>
+
+  <main class="container">
+    <!-- إدارة المنتجات -->
+    <section class="inventory">
+      <h2>📦 إدارة المنتجات</h2>
+      <input type="text" id="productName" placeholder="اسم المنتج">
+      <input type="number" id="productPrice" placeholder="السعر">
+      <input type="number" id="productQty" placeholder="الكمية">
+      <button onclick="addProduct()">إضافة إلى المخزون</button>
+
+      <ul id="inventoryList"></ul>
+    </section>
+
+    <!-- المبيعات -->
+    <section class="sales">
+      <h2>🧾 المبيعات</h2>
+      <select id="productSelect">
+        <option value="">اختر منتجًا</option>
+      </select>
+      <input type="number" id="saleQty" placeholder="الكمية">
+      <button onclick="sellProduct()">إضافة إلى الفاتورة</button>
+
+      <ul id="saleList"></ul>
+      <p class="total">الإجمالي: <span id="saleTotal">0</span> ريال</p>
+      <button onclick="clearSales()">🗑️ مسح الفاتورة</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
